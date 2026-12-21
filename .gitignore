@@ -1,0 +1,6 @@
+.DS_Store
+*.mp4
+*.mov
+app/cats/*.webp
+app/cats.js
+private/

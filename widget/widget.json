@@ -1,0 +1,40 @@
+{
+ "skill": "e448275f.8b889b89",
+ "harness": "1.1",
+ "name": "Pocket Cookie",
+ "prompt": "An iPhone Home Screen widget for my Pocket Cookie expense tracker: Cookie, my own silver cat, whose face changes with this week's spending mood, with what I spent this week against my weekly budget. Pale blue with a yellow highlighter, round and cute font. Updated twice a day, at 12 pm and 6 pm.",
+ "look": {
+  "level": 4,
+  "style": "Cookie peeks in",
+  "idea": "Am I within this week's budget, by face",
+  "hero": "Week's spending on a yellow highlighter stroke",
+  "archetype": "picture",
+  "palette": "pale blue, navy ink, highlighter yellow",
+  "type": "rounded"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "feed": true,
+ "updates": [
+  {
+   "kind": "routine",
+   "origin": "asked",
+   "words": "Updated twice a day, at 12 pm and 6 pm",
+   "cron": "CRON_TZ=Australia/Sydney 0 12,18 * * *",
+   "when": "at 12 pm and 6 pm, Sydney time",
+   "reads": [],
+   "most": {
+    "cats": 10,
+    "days": 7,
+    "weeks": 6
+   }
+  },
+  {
+   "kind": "clock",
+   "origin": "inferred",
+   "every": 360
+  }
+ ]
+}

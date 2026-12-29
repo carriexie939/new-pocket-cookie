@@ -19,11 +19,13 @@ const LEDGER = { 餐饮: 'dining', 买菜日用: 'groceries', 住宿: 'rent', �
 // version 1 of this page
 const V1 = { food: 'dining', transport: 'transport', housing: 'rent', shopping: 'shopping', entertainment: 'social', education: 'other', healthcare: 'services', bills: 'services', travel: 'travel', others: 'other', salary: 'salary', freelance: 'side', bonus: 'salary', gift: 'gift_in', other_income: 'refunds' }
 const WORDS = [
-  ['income', 'salary', /\b(salary|wages?|payday|paycheck|payslip)\b|工资|薪水|发薪/i],
-  ['income', 'side', /\b(freelance|uber eats income|side job|cat ?sitting|shoot)\b|做饭|喂猫|看猫|兼职|副业|拍片|稿费|做项目/i],
+  ['income', 'salary', /\b(salary|wages?|payday|paycheck|payslip|bonus)\b|工资|薪水|发薪|奖金|年终奖/i],
+  ['income', 'side', /\b(freelance|uber eats income|side job|cat ?sitting|shoot|tips)\b|做饭|喂猫|看猫|兼职|副业|拍片|稿费|做项目|小费/i],
   ['income', 'sales', /\b(sold|sale|resold)\b|卖|出闲置/i],
-  ['income', 'refunds', /\b(refund|cashback|reimbursed|bond back|tax back|ato)\b|退款|退税|返现|报销|退租/i],
-  ['income', 'gift_in', /\b(gift card received|red packet)\b|红包|礼品卡收入/i],
+  ['income', 'refunds', /\b(refunds?|cashback|reimbursed|bond back|tax back|ato|paid (me )?back|repaid)\b|退款|退税|返现|报销|退租|还钱|还我|还款/i],
+  ['income', 'gift_in', /\b(gift card received|red packet)\b|红包|礼品卡收入|妈妈给|爸爸给|爸妈给|家里给|生活费/i],
+  // money in with no source named: the dropdown under the line can change it
+  ['income', 'side', /\b(income|received|got paid|money in)\b|收入|收到(?!快递|包裹|货|账单)|进账|入账|到账|转给我|给我转|转我/i],
   ['expense', 'rent', /\b(rent|bond|lease)\b|房租|住宿|押金/i],
   ['expense', 'tuition', /\b(tuition|school fees?)\b|学费|学杂费/i],
   ['expense', 'visa', /\b(visa|pte|ielts|skills? assessment|medical exam|police check)\b|签证|职业评估|体检|无犯罪|考试/i],
@@ -467,7 +469,7 @@ function preview() { drafts = parse($('q').value); drawDrafts() }
 function drawDrafts() {
   $('pv').replaceChildren(...drafts.map((d, i) => {
     const sel = catSelect(el('select', { ariaLabel: 'Category' }), d), when = el('input', { type: 'date', value: d.date, ariaLabel: 'Date' })
-    sel.onchange = () => { d.category = sel.value; d.type = isIncomeCat(sel.value) ? 'income' : 'expense' }
+    sel.onchange = () => { d.category = sel.value; d.type = isIncomeCat(sel.value) ? 'income' : 'expense'; drawDrafts() }
     when.onchange = () => { if (validDate(when.value)) { d.date = when.value; drawDrafts() } }
     const x = el('button', { type: 'button', className: 'x', textContent: '×', ariaLabel: `Remove ${d.title}`, onclick: () => { drafts.splice(i, 1); drawDrafts() } })
     return el('div', { className: 'pv' }, el('b', {}, d.title, d.date === iso(today()) ? null : el('span', { className: 'when', textContent: day(d.date).toLocaleDateString('en-AU', { weekday: 'short', day: 'numeric', month: 'short' }) })), el('b', { textContent: d.amount ? (d.type === 'income' ? '+' : '') + money(d.amount) : 'How much?' }), x, el('div', { className: 'two' }, sel, when))

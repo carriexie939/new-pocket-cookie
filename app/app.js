@@ -26,7 +26,7 @@ const WORDS = [
   ['income', 'gift_in', /\b(gift card received|red packet)\b|红包|礼品卡收入|妈妈给|爸爸给|爸妈给|家里给|生活费/i],
   // money in with no source named: the dropdown under the line can change it
   ['income', 'side', /\b(income|received|got paid|money in)\b|收入|收到(?!快递|包裹|货|账单)|进账|入账|到账|转给我|给我转|转我/i],
-  ['expense', 'rent', /\b(rent|bond|lease)\b|房租|住宿|押金/i],
+  ['expense', 'rent', /\b(rent|(?<!car )rental|bond|lease)\b|房租|租房|租金|房费|住宿|押金/i],
   ['expense', 'tuition', /\b(tuition|school fees?)\b|学费|学杂费/i],
   ['expense', 'visa', /\b(visa|pte|ielts|skills? assessment|medical exam|police check)\b|签证|职业评估|体检|无犯罪|考试/i],
   ['expense', 'services', /\b(bills?|electricity|internet|phone plan|mobile|insurance|bupa|subscriptions?|telstra|optus|vodafone|icloud|chatgpt|gpt|claude|apple|haircut|gym|vpn)\b|话费|电话卡|电费|水费|网费|保险|订阅|剪头发|健身|练车|充值/i],

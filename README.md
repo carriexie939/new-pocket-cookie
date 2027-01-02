@@ -25,9 +25,9 @@
 |---|---|---|
 | 🐱 | **My pet as the main character** | 15 Cookie moods and actions, chosen by this week's spending against my weekly budget |
 | 📱 | **iPhone Home Screen widget** | Cookie's face and this week's spending, without opening the app |
-| 🤖 | **AI money advice** | *Ask Cookie* gives 1–2 tips from this week (or last week, if this week is empty); a weekly AI report adds a forecast and a target per category |
+| 🤖 | **Chat with Cookie** | Ask in Chinese or English, like “how much on coffee in the last 3 months?” Cookie works out what you mean, the app adds up the records itself, so the sums are exact. *This week's tip* gives 1–2 tips; a weekly AI report adds a forecast and a target per category |
 | 📸 | **Photo, voice or one line** | Scan a receipt, speak, or type `lunch 18.50, opal 4.20`; Chinese and English both work |
-| 💵 | **Money in, the same way** | `工资 1200`, `朋友还钱 50` or `+50 refund` is saved as income, which never counts against the budget |
+| 💵 | **Money in, the same way** | `工资 1200`, `朋友还钱 50` or `+50 refund` is saved as income, which never counts against the budget. Stats shows money in by source, what is left over, and a money-in line on the 12-month chart |
 | 🗓️ | **Late entries** | `12.20 coffee 12.1` files a coffee under 20 Dec, even when I log it a day later |
 | 🏠 | **Rent kept apart** | Charts stack rent under everyday spending; totals read like `$1,250 ($350 without rent)` |
 | 📊 | **Week, month and year views** | This week by day, by category, and the last 12 months |

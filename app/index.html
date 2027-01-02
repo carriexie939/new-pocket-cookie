@@ -66,6 +66,8 @@ button:active .ck{transform:rotate(-10deg) scale(.92)}@keyframes hop{40%{transfo
 #bars{height:200px}.bars .wo{font-weight:400;margin-top:-4px}#total .sans{font-size:.62em;white-space:nowrap}.key{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:14px;color:var(--soft)}.key[hidden]{display:none}.key>span{display:inline-flex;align-items:center;gap:6px}.key i{width:12px;height:12px;border-radius:4px;background:var(--bar)}.key i.rent,.cat.rent i{background:var(--sun)}
 .bars small{font-size:14px;white-space:nowrap}
 .cat{display:grid;grid-template-columns:118px minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 0}.cat i{display:block;height:12px;border-radius:6px;background:var(--bar)}.cat.one i{background:var(--amber)}
+.money-in{margin-top:20px;padding-top:16px;border-top:1px solid var(--line)}.money-in .head{margin-bottom:4px}.money-in .head b{font-size:20px;color:var(--eye)}.cat.in i{background:var(--eye)}.left{display:flex;justify-content:space-between;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-weight:700}.left[hidden]{display:none}.left .up{color:var(--eye)}.left .down{color:var(--bad)}.left small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+.stk{position:relative}.stk .inc{position:absolute;left:-3px;right:-3px;height:4px;border-radius:2px;background:var(--eye);min-height:0}.key i.inc{height:4px;border-radius:2px;background:var(--eye)}
 label.chk{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px;min-height:44px}
 
 /* records */
@@ -81,6 +83,10 @@ label.chk{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px
 .yr{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;padding:4px 0}.yr i{display:block;height:12px;border-radius:6px;background:var(--bar)}
 
 /* dialogs */
+#chat{display:none;flex-direction:column;gap:10px;height:min(640px,calc(100dvh - 24px))}#chat[open]{display:flex}.chat-top{display:flex;align-items:center;gap:8px}.chat-top h2{flex:1}
+#msgs{flex:1;overflow:auto;display:flex;flex-direction:column;gap:8px;padding:4px 0}.msg{margin:0;padding:10px 14px;border-radius:18px;max-width:85%;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}.msg.cookie{background:var(--tint);align-self:flex-start;border-bottom-left-radius:6px}.msg.me{background:var(--mark);color:var(--navy);align-self:flex-end;border-bottom-right-radius:6px;font-weight:600}.msg.wait{color:var(--soft)}
+#qs{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}#qs button{flex:none;background:var(--tint);padding:0 14px;font-weight:600;font-size:14px;min-height:38px;white-space:nowrap}#cf{display:flex;gap:8px}#cq{flex:1;min-height:48px;border-radius:16px}
+
 dialog{border:0;border-radius:24px;background:var(--panel);color:var(--ink);width:min(460px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;padding:22px}dialog::backdrop{background:rgba(8,20,40,.55)}
 dialog form{display:grid;gap:12px}label{display:grid;gap:4px;font-weight:600;font-size:14px}.end{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}.end .first{margin-right:auto}.err{color:var(--bad);font-weight:600;margin:0}.err:empty{display:none}
 #paycard{border-radius:20px;background:var(--tint);color:var(--ink);padding:20px;display:grid;gap:4px}#paycard .big{font-size:30px;overflow-wrap:anywhere}#paycard p{margin:0}
@@ -122,8 +128,9 @@ dialog form{display:grid;gap:12px}label{display:grid;gap:4px;font-weight:600;fon
 <div class="bars num" id="bars"></div>
 <label class="chk"><input type="checkbox" id="one"> Include tuition and visa</label>
 </div>
-<div class="panel"><h2>By category</h2><div id="cats" class="num" style="margin-top:8px"></div></div>
-<div class="panel span"><h2 id="trend-h">Last 12 months</h2><p class="soft" id="trend-s" style="margin:4px 0 0"></p><div class="bars num" id="trend"></div><p class="soft" style="margin:0">Tap a month to open it.</p></div>
+<div class="panel"><h2>By category</h2><div id="cats" class="num" style="margin-top:8px"></div>
+<div class="money-in"><div class="head"><h2>Money in</h2><b class="num" id="in-t"></b></div><div id="ins" class="num"></div><div class="left num" id="left"></div></div></div>
+<div class="panel span"><h2 id="trend-h">Last 12 months</h2><p class="soft" id="trend-s" style="margin:4px 0 0"></p><div class="bars num" id="trend"></div><div class="key num"><span><i></i>Spent</span><span><i class="inc"></i>Money in</span></div><p class="soft" style="margin:6px 0 0">Tap a month to open it.</p></div>
 </section>
 
 <section class="view" id="v-records" aria-label="Records" hidden>
@@ -170,6 +177,11 @@ dialog form{display:grid;gap:12px}label{display:grid;gap:4px;font-weight:600;fon
 <p class="soft" id="x-rate" style="margin:0"></p><p class="err" id="x-err" role="alert"></p>
 <div class="end"><button type="button" class="link first" id="x-del" hidden>Delete</button><button type="button" class="alt" data-close>Cancel</button><button class="main">Save</button></div></form></dialog>
 
+<dialog id="chat" aria-labelledby="chat-h"><div class="chat-top"><h2 id="chat-h">Ask Cookie</h2><button type="button" class="sq" data-close aria-label="Close">×</button></div>
+<div id="msgs" aria-live="polite"></div>
+<div id="qs"></div>
+<form id="cf"><input id="cq" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="How much on coffee in December?" aria-label="Ask Cookie about your money"><button class="main" id="cs">Send</button></form>
+<p class="soft" style="margin:8px 0 0;font-size:14px">Cookie reads your records to answer. The sums come from your records; this is not financial advice.</p></dialog>
 <dialog id="st" aria-labelledby="st-h"><form id="tf" novalidate><h2 id="st-h">Settings</h2>
 <div class="row"><label class="grow">Cat’s name<input id="t-pet" maxlength="24"></label><label class="grow">Weekly budget<input id="t-budget" inputmode="decimal"></label></div>
 <label class="chk"><input type="checkbox" id="t-rent"> Rent counts toward the weekly budget</label>
